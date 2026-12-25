@@ -1,4 +1,4 @@
-.PHONY: build release test lint fmt check conformance clean install release-patch release-minor release-major update-deps
+.PHONY: build release test lint fmt check ci-tools conformance clean install release-patch release-minor release-major update-deps
 
 build:
 	cargo build
@@ -17,6 +17,11 @@ fmt:
 	cargo fmt
 
 check: lint test
+
+# Install the Rust toolchain and the pinned test runner on a bare runner.
+ci-tools:
+	rustup toolchain install
+	cargo install cargo-nextest --version 0.9.143 --locked
 
 # Score the binary against The CLI Spec (clispec.dev). Requires `clispec`
 # (cargo install clispec). The schema's conformance to clispec v0.2 is also
