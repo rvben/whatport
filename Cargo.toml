@@ -2,7 +2,7 @@
 name = "whatport"
 version = "0.1.1"
 edition = "2024"
-rust-version = "1.90"
+rust-version = "1.95"
 description = "Find what process is listening on a TCP/UDP port, and free it. Agent-friendly: JSON when piped, clispec schema, structured errors."
 authors = ["Ruben Jongejan <ruben.jongejan@gmail.com>"]
 license = "MIT"
